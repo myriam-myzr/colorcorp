@@ -1,35 +1,35 @@
-# ColorCorp — Boutique e-commerce
+# ColorCorp
 
-Projet universitaire · Licence MIASHS · Décembre 2026
-
-## Objectif
-
-Concevoir une boutique fictive consacrée à la papeterie et aux produits innovants liés à la couleur, en intégrant une interface web, une base relationnelle et les principales fonctionnalités d'un site marchand.
+Projet universitaire de développement web : boutique fictive de papeterie et produits liés à la couleur.
 
 ## Fonctionnalités
 
-- Catalogue de 15 produits et fiches détaillées.
-- Inscription, connexion et gestion de session.
-- Panier, réservation du stock et historique des commandes par utilisateur.
-- Questions, réponses, commentaires et likes.
-- Filtrage textuel à partir de poids calculés sur un corpus.
-- Intégration du paiement Stripe en mode test, activable avec une configuration locale.
+- Catalogue et fiches produit, panier, gestion du stock et réservations.
+- Inscription, connexion et historique des commandes ; réponses aux questions, commentaires et likes.
+- Filtrage textuel à partir de poids calculés et intégration Stripe en mode test (configuration facultative).
 
-## Architecture technique
+## Lancement local
 
-| Couche | Technologies |
-|---|---|
-| Interface | HTML, CSS, JavaScript, jQuery |
-| Serveur | PHP, sessions et requêtes préparées PDO |
-| Données | MySQL, schéma relationnel, SQL |
-| Paiement de démonstration | Stripe, Composer |
+1. Installer PHP avec PDO MySQL, MySQL/MariaDB et, pour Stripe, Composer.
+2. Créer une base `colorcorp` et importer `colorcorp.sql`.
+3. Définir les variables d'environnement (exemples Bash ; adapter à l'environnement local) :
+
+```bash
+export COLORCORP_DB_HOST=localhost
+export COLORCORP_DB_NAME=colorcorp
+export COLORCORP_DB_USER=utilisateur_local
+export COLORCORP_DB_PASSWORD='mot_de_passe_local'
+php -S localhost:8000
+```
+
+Ouvrir http://localhost:8000. La base contient quatre profils fictifs, des articles et des commandes de démonstration. Connexion locale : `demo2@example.invalid` / `ColorCorp-Demo2026!`. Ce mot de passe est réservé aux données de démonstration ; ne jamais le réutiliser.
+
+### Paiement facultatif
+
+Sans clé Stripe, catalogue, inscription locale et historique restent accessibles, mais le paiement est désactivé. Pour le tester, installer les dépendances avec `composer install`, définir `COLORCORP_STRIPE_SECRET_KEY` avec une clé **de test issue de son propre compte**, éventuellement `COLORCORP_STRIPE_PUBLIC_KEY` et `COLORCORP_BASE_URL=http://localhost:8000`. Renseigner ses identifiants de prix Stripe de test dans `articles.ID_STRIPE` et créer de nouveaux comptes pour permettre la création des clients Stripe de test. Ne jamais déposer les clés ni des données réelles dans Git.
 
 ## Version portfolio
 
-Les chemins du panier et de l'historique des commandes sont distincts. La copie de présentation conserve le catalogue, les quatre profils de test et les six commandes de démonstration, avec des coordonnées fictives et sans clés API ni identifiants Stripe d'origine. Le paiement reste désactivé tant que les clés de test ne sont pas configurées.
+La navigation vers `historique.php` est distincte du panier. Les clés et identifiants Stripe d'origine ont été retirés. Les profils et messages tests ont été remplacés par des exemples fictifs, les liens de démonstration ont été conservés. Les dépendances installées, le corpus brut de filtrage et les fichiers de test internes ne sont pas inclus. Projet pédagogique, non destiné à une mise en production.
 
-Les sources et le guide de lancement local sont préparés pour être ajoutés au dépôt. Le projet est un exercice pédagogique et n'a pas fait l'objet d'un audit de production.
-
-## Compétences mobilisées
-
-**PHP · SQL/MySQL · HTML · CSS · JavaScript · Modélisation relationnelle · Gestion de sessions · Intégration API · Débogage et documentation**
+Technologies : PHP, HTML, CSS, JavaScript, SQL/MySQL, PDO, Composer, Stripe en environnement de test.
